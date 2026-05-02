@@ -1,0 +1,28 @@
+<div class="product-catalog">
+  <h2 class="catalog-title">Nuevos Ingresos en TechZone</h2>
+
+  <div class="product-grid">
+    @for (producto of productos; track producto.id) {
+      <div class="product-card">
+        
+        <div class="product-image-container">
+          <img [src]="producto.imageUrl" [alt]="producto.name" class="product-image">
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">{{ producto.category }}</span>
+          <h3 class="product-name">{{ producto.name }}</h3>
+          <p class="product-description">{{ producto.description }}</p>
+          
+          <div class="product-footer">
+            <span class="product-price">S/. {{ producto.price }}</span>
+            <button (click)="agregarAlCarrito(producto)" class="btn-tech text-sm px-4 py-2">
+              Agregar
+            </button>
+          </div>
+        </div>
+
+      </div>
+    }
+  </div>
+</div>

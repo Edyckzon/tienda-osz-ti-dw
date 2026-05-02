@@ -1,0 +1,22 @@
+<div class="contact-container">
+  <div class="contact-card">
+    <h2>Contáctanos</h2>
+    <p>¿Necesitas una cotización especial para tu empresa?</p>
+
+    <form [formGroup]="contactForm" (ngSubmit)="enviar()">
+      <div class="field">
+        <label>Tu Nombre</label>
+        <input type="text" formControlName="nombre" placeholder="Nombre completo">
+      </div>
+      <div class="field">
+        <label>Asunto</label>
+        <input type="text" formControlName="asunto" placeholder="Ej. Soporte MikroTik">
+      </div>
+      <div class="field">
+        <label>Mensaje</label>
+        <textarea formControlName="mensaje" rows="4"></textarea>
+      </div>
+      <button type="submit" [disabled]="contactForm.invalid">Enviar Mensaje</button>
+    </form>
+  </div>
+</div>

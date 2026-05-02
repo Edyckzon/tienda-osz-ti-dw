@@ -1,0 +1,60 @@
+<div class="checkout-wrapper">
+  <h2 class="checkout-title">Finalizar Compra</h2>
+
+  <div class="checkout-grid">
+    
+    <div class="checkout-form-container">
+      <h3 class="section-subtitle">Datos de Envío y Pago</h3>
+      
+      <form [formGroup]="checkoutForm" (ngSubmit)="procesarPago()" class="checkout-form">
+        
+        <div class="input-group">
+          <label>Nombre Completo</label>
+          <input type="text" formControlName="nombre" placeholder="Ej. Edixon P.B.">
+        </div>
+
+        <div class="input-group">
+          <label>Correo Electrónico</label>
+          <input type="email" formControlName="email" placeholder="correo@ejemplo.com">
+        </div>
+
+        <div class="input-group">
+          <label>Dirección de Envío</label>
+          <input type="text" formControlName="direccion" placeholder="Calle, Distrito, Referencia">
+        </div>
+
+        <div class="input-group">
+          <label>Número de Tarjeta</label>
+          <input type="text" formControlName="tarjeta" placeholder="0000 0000 0000 0000" maxlength="16">
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="cartService.cartItems().length === 0">
+          Pagar S/. {{ cartService.totalPrice() }}
+        </button>
+
+      </form>
+    </div>
+
+    <div class="checkout-summary-container">
+      <h3 class="section-subtitle">Resumen de tu Pedido</h3>
+      
+      <div class="summary-items">
+        @for (item of cartService.cartItems(); track item.id) {
+          <div class="summary-item">
+            <div class="item-info">
+              <span class="item-qty">{{ item.quantity }}x</span>
+              <span class="item-name">{{ item.name }}</span>
+            </div>
+            <span class="item-price">S/. {{ item.price * item.quantity }}</span>
+          </div>
+        }
+      </div>
+
+      <div class="summary-total">
+        <span>Total a Pagar:</span>
+        <span class="total-amount">S/. {{ cartService.totalPrice() }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

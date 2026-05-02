@@ -1,0 +1,82 @@
+.checkout-wrapper {
+  @apply container mx-auto px-4 py-12 max-w-6xl;
+}
+
+.checkout-title {
+  @apply text-3xl font-black text-slate-800 mb-8;
+}
+
+.checkout-grid {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-8;
+}
+
+/* --- Formulario --- */
+.checkout-form-container {
+  @apply lg:col-span-2 bg-white p-8 rounded-2xl shadow-sm border border-slate-200;
+}
+
+.section-subtitle {
+  @apply text-xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4;
+}
+
+.checkout-form {
+  @apply flex flex-col gap-5;
+}
+
+.input-group {
+  @apply flex flex-col gap-2;
+
+  label {
+    @apply text-sm font-semibold text-slate-600;
+  }
+
+  input {
+    @apply w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none;
+
+    /* Si el input es inválido y fue tocado, se pone rojo */
+    &.ng-invalid.ng-touched {
+      @apply border-red-500 bg-red-50 focus:ring-red-500;
+    }
+  }
+}
+
+.submit-btn {
+  @apply mt-4 w-full bg-slate-900 hover:bg-black text-white font-bold py-4 px-6 rounded-xl transition-all shadow-lg shadow-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* --- Resumen --- */
+.checkout-summary-container {
+  @apply bg-slate-50 p-8 rounded-2xl border border-slate-200 h-fit sticky top-24;
+}
+
+.summary-items {
+  @apply flex flex-col gap-4 mb-6;
+}
+
+.summary-item {
+  @apply flex justify-between items-center text-sm;
+
+  .item-name {
+    @apply text-slate-600 font-medium line-clamp-1 pr-4;
+  }
+
+  .item-price {
+    @apply text-slate-900 font-bold whitespace-nowrap;
+  }
+
+  .item-info {
+    @apply flex items-center gap-2;
+
+    .item-qty {
+      @apply bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-blue-200;
+    }
+
+    .item-name {
+      @apply text-slate-700 font-medium line-clamp-1 max-w-[150px];
+    }
+  }
+}
+
+.summary-total {
+  @apply flex justify-between items-center pt-4 border-t border-slate-200 text-lg font-black text-blue-600;
+}

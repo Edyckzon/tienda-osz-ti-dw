@@ -1,0 +1,65 @@
+@if (cartService.isCartOpen()) {
+  <div class="drawer-overlay" (click)="cartService.toggleCart()"></div>
+}
+
+<div class="drawer-panel"
+     [class.translate-x-0]="cartService.isCartOpen()"
+     [class.translate-x-full]="!cartService.isCartOpen()">
+  
+  <div class="drawer-header">
+    <h2 class="drawer-title">
+      <i class="fa-solid fa-cart-shopping mr-2"></i> Tu Carrito
+    </h2>
+    <button (click)="cartService.toggleCart()" class="close-btn">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    @if (cartService.cartItems().length === 0) {
+      <div class="empty-cart">
+        <p>Tu carrito está vacío</p>
+        <i class="fa-solid fa-ghost text-4xl mt-4 opacity-20"></i>
+      </div>
+    } @else {
+      @for (item of cartService.cartItems(); track item.id) {
+        <div class="cart-item">
+          <div class="item-image-wrapper">
+            <img [src]="item.imageUrl" [alt]="item.name" class="item-image">
+          </div>
+          
+          <div class="item-details">
+            <h4 class="item-name">{{ item.name }}</h4>
+            
+            <div class="item-controls">
+              <span class="item-price">S/. {{ item.price * item.quantity }}</span>
+              
+              <div class="qty-selector">
+                <button (click)="cartService.updateQuantity(item.id, -1)">-</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="cartService.updateQuantity(item.id, 1)">+</button>
+                
+                <button class="remove-btn" (click)="cartService.removeItem(item.id)">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (cartService.cartItems().length > 0) {
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total estimado:</span>
+        <span class="total-price">S/. {{ cartService.totalPrice() }}</span>
+      </div>
+      <button class="checkout-btn" routerLink="/checkout" (click)="cartService.toggleCart()">
+        <span>Proceder al Pago</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  }
+</div>

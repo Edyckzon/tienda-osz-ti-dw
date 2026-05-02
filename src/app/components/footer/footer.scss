@@ -1,0 +1,56 @@
+.main-footer {
+  background-color: #0f172a; 
+  color: white;
+  padding: 60px 20px 30px;
+}
+
+.footer-container {
+  @apply container mx-auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 30px;
+}
+
+.footer-brand h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.footer-subtitle {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #3b82f6; 
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.85rem;
+    &:hover { color: white; }
+  }
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 1.2rem;
+  i:hover { color: #3b82f6; cursor: pointer; }
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.7rem;
+  color: #64748b;
+}

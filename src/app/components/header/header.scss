@@ -1,0 +1,144 @@
+/* Estructura fija del Header */
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-color: white;
+  border-bottom: 1px solid #f1f5f9; // Un gris clarito
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.header-container {
+  @apply container mx-auto; // Usamos Tailwind solo para centrar todo
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.action-icon-btn {
+  text-decoration: none;
+  font-size: 20px;
+  color: #475569;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  &:hover { color: #2563eb; }
+}
+
+/* Sección del Logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #2563eb; // Azul
+    color: #2563eb;
+    border-radius: 8px;
+    font-size: 1.25rem;
+  }
+
+  .brand-text {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1.1rem;
+  }
+}
+
+/* Menú de navegación (Desktop) */
+.main-nav {
+  @apply hidden md:flex; // Se oculta en celular, se ve en PC
+  align-items: center;
+  gap: 32px;
+
+  .nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #2563eb;
+    }
+  }
+}
+
+/* Botones de acción (Carrito y Hamburguesa) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-btn {
+  position: relative;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #334155;
+  cursor: pointer;
+
+  .cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ef4444; // Rojo
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+  }
+}
+
+.menu-toggle-btn {
+  @apply md:hidden; // Solo se ve en celular
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #475569;
+}
+
+/* Menú Desplegable Móvil */
+.mobile-menu-dropdown {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  .mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .mobile-link {
+    padding: 12px;
+    color: #334155;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid #f8fafc;
+
+    &:hover {
+      background-color: #f1f5f9;
+      color: #2563eb;
+    }
+  }
+}

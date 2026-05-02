@@ -1,0 +1,31 @@
+<div class="register-page">
+  <div class="register-card">
+    <div class="brand-circle">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    
+    <h2>Crear cuenta</h2>
+    <p>Únete a la comunidad de OSZ Tecnología</p>
+
+    <form [formGroup]="regForm" (ngSubmit)="registrar()">
+      <div class="input-box">
+        <label>Nombre de usuario</label>
+        <input type="text" formControlName="user" placeholder="Ej. edixon_pb">
+      </div>
+
+      <div class="input-box">
+        <label>Correo electrónico</label>
+        <input type="email" formControlName="email" placeholder="usuario@correo.com">
+      </div>
+
+      <div class="input-box">
+        <label>Contraseña</label>
+        <input type="password" formControlName="pass" placeholder="Mínimo 6 caracteres">
+      </div>
+
+      <button type="submit" class="btn-register" [disabled]="regForm.invalid">
+        Comenzar ahora
+      </button>
+    </form>
+  </div>
+</div>
