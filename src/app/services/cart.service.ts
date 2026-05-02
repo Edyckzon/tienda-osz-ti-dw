@@ -10,12 +10,10 @@ export class CartService {
   cartItems = signal<CartItem[]>([]);
   isCartOpen = signal(false);
 
-  // Cantidad total de productos en el globito
   totalItems = computed(() => 
     this.cartItems().reduce((acc, item) => acc + item.quantity, 0)
   );
 
-  // PRECIO TOTAL (Suma precio * cantidad de cada item)
   totalPrice = computed(() => 
     this.cartItems().reduce((acc, item) => acc + (item.price * item.quantity), 0)
   );

@@ -46,7 +46,7 @@
   @apply text-sm font-bold text-slate-800 line-clamp-1 mb-1;
 }
 
-/* --- Controles de Cantidad --- */
+/* --- controles cantidad --- */
 .item-controls {
   @apply flex justify-between items-center;
 }
@@ -71,7 +71,7 @@
   }
 }
 
-/* --- Footer del Drawer --- */
+/* footer*/
 .drawer-footer {
   @apply p-5 border-t border-slate-200 bg-white;
 }

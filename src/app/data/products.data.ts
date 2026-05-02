@@ -1,7 +1,6 @@
 import { Product } from '../models/product.model';
 
 export const CATALOGO_PRODUCTOS: Product[] = [
-  // --- TUS PRODUCTOS ORIGINALES (Networking & Periféricos) ---
   {
     id: 1,
     name: 'MikroTik RouterBoard RB750Gr3',
@@ -39,7 +38,6 @@ export const CATALOGO_PRODUCTOS: Product[] = [
     stock: 22
   },
 
-  // --- NUEVOS PRODUCTOS (Hardware de PC) ---
   {
     id: 5,
     name: 'Procesador AMD Ryzen 7 5700X',

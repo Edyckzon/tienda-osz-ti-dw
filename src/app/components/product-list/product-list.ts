@@ -10,14 +10,11 @@ import { CartService } from '../../services/cart.service';
   styleUrl: './product-list.scss',
 })
 export class ProductList {
-  // Cargamos la base de datos falsa
   productos: Product[] = CATALOGO_PRODUCTOS;
 
-  // Inyectamos el servicio aquí también
   cartService = inject(CartService);
 
   agregarAlCarrito(producto: Product) {
-    // Usamos el servicio para agregar el producto
     this.cartService.addToCart(producto);
     console.log('Producto agregado, total ahora:', this.cartService.totalItems());
   }
